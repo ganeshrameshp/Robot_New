@@ -1,0 +1,180 @@
+<?xml version="1.0" ?>
+<robot name="donar_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:include filename="$(find donar_robot_description)/urdf/materials.xacro"/>
+
+
+<!-- BASE LINK -->
+<link name="base_link">
+  <inertial>
+    <origin xyz="0.00013095962477824982 1.4938322527424564e-05 0.19291134702067492" rpy="0 0 0"/>
+    <mass value="35.0"/>
+    <inertia ixx="4.525119" iyy="7.683395" izz="8.427305" ixy="-4.4e-05" iyz="0.000243" ixz="-0.008986"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://donar_robot_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://donar_robot_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<!-- RIGHT WHEEL -->
+<link name="right_wheel_1">
+  <inertial>
+    <origin xyz="0.0 -0.025 0.0" rpy="0 0 0"/>
+    <mass value="2.0"/>
+    <inertia ixx="0.016277" iyy="0.031234" izz="0.016277" ixy="0.0" iyz="0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.221 0.26 -0.04" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://donar_robot_description/meshes/right_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="black"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.221 0.26 -0.04" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://donar_robot_description/meshes/right_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<joint name="right_wheel_joint" type="continuous">
+  <origin xyz="0.221 -0.26 0.04" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="right_wheel_1"/>
+  <axis xyz="0.0 1.0 0.0"/>
+</joint>
+
+<!-- LEFT WHEEL -->
+<link name="left_wheel_1">
+  <inertial>
+    <origin xyz="0.0 0.025 0.0" rpy="0 0 0"/>
+    <mass value="2.0"/>
+    <inertia ixx="0.016277" iyy="0.031234" izz="0.016277" ixy="0.0" iyz="0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.221 -0.26 -0.04" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://donar_robot_description/meshes/left_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="black"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.221 -0.26 -0.04" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://donar_robot_description/meshes/left_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<joint name="left_wheel_joint" type="continuous">
+  <origin xyz="0.221 0.26 0.04" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="left_wheel_1"/>
+  <axis xyz="0.0 1.0 0.0"/>
+</joint>
+
+<!-- LEFT CASTER WHEEL -->
+<link name="left_caster_wheel_1">
+  <inertial>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <mass value="0.1"/>
+    <inertia ixx="0.000064" iyy="0.000064" izz="0.000064" ixy="0" iyz="0" ixz="0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <sphere radius="0.08"/>
+    </geometry>
+    <material name="black"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <sphere radius="0.08"/>
+    </geometry>
+  </collision>
+</link>
+
+<!-- LEFT CASTER JOINT -->
+<joint name="left_caster_joint" type="fixed">
+  <origin xyz="-0.15 0.12 -0.01" rpy="0 0 0"/>  <!-- was -0.304, 0.2 -->
+  <parent link="base_link"/>
+  <child link="left_caster_wheel_1"/>
+</joint>
+<!-- Add Gazebo friction properties -->
+<gazebo reference="left_caster_wheel_1">
+  <mu1>0.0</mu1>
+  <mu2>0.0</mu2>
+  <kp>1000000.0</kp>
+  <kd>100.0</kd>
+</gazebo>
+
+<!-- RIGHT CASTER WHEEL -->
+<link name="right_caster_wheel_1">
+  <inertial>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <mass value="0.1"/>
+    <inertia ixx="0.000064" iyy="0.000064" izz="0.000064" ixy="0" iyz="0" ixz="0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <sphere radius="0.08"/>
+    </geometry>
+    <material name="black"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <sphere radius="0.08"/>
+    </geometry>
+  </collision>
+</link>
+
+
+
+<!-- RIGHT CASTER JOINT -->
+<joint name="right_caster_joint" type="fixed">
+  <origin xyz="-0.15 -0.12 -0.01" rpy="0 0 0"/>  <!-- was -0.304, -0.2 -->
+  <parent link="base_link"/>
+  <child link="right_caster_wheel_1"/>
+</joint>
+
+<gazebo reference="right_caster_wheel_1">
+  <mu1>0.0</mu1>
+  <mu2>0.0</mu2>
+  <kp>1000000.0</kp>
+  <kd>100.0</kd>
+</gazebo>
+<gazebo>
+  <plugin
+    filename="libignition-gazebo6-diff-drive-system.so"
+    name="ignition::gazebo::systems::DiffDrive">
+
+    <left_joint>left_wheel_joint</left_joint>
+    <right_joint>right_wheel_joint</right_joint>
+
+    <wheel_separation>0.52</wheel_separation>
+    <wheel_radius>0.075</wheel_radius>
+
+    <topic>/donar_robot/cmd_vel</topic>
+    <odom_topic>/donar_robot/odometry</odom_topic>
+    <tf_topic>/tf</tf_topic>
+    <frame_id>odom</frame_id>
+    <child_frame_id>base_link</child_frame_id>
+    <odom_publish_frequency>10</odom_publish_frequency>
+
+  </plugin>
+</gazebo>
+</robot>
