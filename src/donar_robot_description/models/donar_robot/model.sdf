@@ -57,7 +57,7 @@
         <geometry>
           <mesh>
             <scale>0.001 0.001 0.001</scale>
-            <uri>file:///home/fonyuy45/donar_robot_ws/src/donar_robot_description/meshes/base_link.stl</uri>
+            <uri>../../meshes/base_link.stl</uri>
           </mesh>
         </geometry>
       <material>
@@ -70,7 +70,7 @@
         <geometry>
           <mesh>
             <scale>0.001 0.001 0.001</scale>
-            <uri>file:///home/fonyuy45/donar_robot_ws/src/donar_robot_description/meshes/base_link.stl</uri>
+            <uri>../../meshes/base_link.stl</uri>
           </mesh>
         </geometry>
       </collision>
@@ -94,7 +94,7 @@
         <geometry>
           <mesh>
             <scale>0.001 0.001 0.001</scale>
-            <uri>file:///home/fonyuy45/donar_robot_ws/src/donar_robot_description/meshes/right_wheel_1.stl</uri>
+            <uri>../../meshes/right_wheel_1.stl</uri>
           </mesh>
         </geometry>
         <material>
@@ -108,7 +108,7 @@
         <geometry>
           <mesh>
             <scale>0.001 0.001 0.001</scale>
-            <uri>file:///home/fonyuy45/donar_robot_ws/src/donar_robot_description/meshes/right_wheel_1.stl</uri>
+            <uri>../../meshes/right_wheel_1.stl</uri>
           </mesh>
         </geometry>
         <surface>
@@ -144,7 +144,7 @@
         <geometry>
           <mesh>
             <scale>0.001 0.001 0.001</scale>
-            <uri>file:///home/fonyuy45/donar_robot_ws/src/donar_robot_description/meshes/left_wheel_1.stl</uri>
+            <uri>../../meshes/left_wheel_1.stl</uri>
           </mesh>
         </geometry>
         <material>
@@ -158,7 +158,7 @@
         <geometry>
           <mesh>
             <scale>0.001 0.001 0.001</scale>
-            <uri>file:///home/fonyuy45/donar_robot_ws/src/donar_robot_description/meshes/left_wheel_1.stl</uri>
+            <uri>../../meshes/left_wheel_1.stl</uri>
           </mesh>
         </geometry>
         <surface>
@@ -198,7 +198,7 @@
         <geometry>
           <mesh>
             <scale>0.001 0.001 0.001</scale>
-            <uri>file:///home/fonyuy45/donar_robot_ws/src/donar_robot_description/meshes/left_caster_wheel_1.stl</uri>
+            <uri>../../meshes/left_caster_wheel_1.stl</uri>
           </mesh>
         </geometry>
         <material>
@@ -260,7 +260,7 @@
         <geometry>
           <mesh>
             <scale>0.001 0.001 0.001</scale>
-            <uri>file:///home/fonyuy45/donar_robot_ws/src/donar_robot_description/meshes/right_caster_wheel_1.stl</uri>
+            <uri>../../meshes/right_caster_wheel_1.stl</uri>
           </mesh>
         </geometry>
         <material>

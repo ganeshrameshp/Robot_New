@@ -4,52 +4,105 @@
 <xacro:include filename="$(find donar_robot_description)/urdf/materials.xacro"/>
 
 
+<!-- BASE FOOTPRINT -->
+<link name="base_footprint"/>
+
+<joint name="base_footprint_joint" type="fixed">
+  <origin xyz="0 0 0" rpy="0 0 0"/>
+  <parent link="base_footprint"/>
+  <child link="base_link"/>
+</joint>
+
 <!-- BASE LINK -->
 <link name="base_link">
   <inertial>
-    <origin xyz="0.00013095962477824982 1.4938322527424564e-05 0.19291134702067492" rpy="0 0 0"/>
-    <mass value="35.0"/>
-    <inertia ixx="4.525119" iyy="7.683395" izz="8.427305" ixy="-4.4e-05" iyz="0.000243" ixz="-0.008986"/>
+    <origin xyz="0.00019643943716737475 2.2407483791136845e-05 0.2893670205310124" rpy="0 0 0"/>
+    <mass value="118.125"/>
+    <inertia ixx="34.36262240625" iyy="58.34578078125" izz="63.99484734375" ixy="-0.000334125" iyz="0.00184528125" ixz="-0.0682374375"/>
   </inertial>
   <visual>
     <origin xyz="0 0 0" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="package://donar_robot_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+      <mesh filename="package://donar_robot_description/meshes/base_link.stl" scale="0.0015 0.0015 0.0015"/>
     </geometry>
     <material name="silver"/>
   </visual>
-  <collision>
-    <origin xyz="0 0 0" rpy="0 0 0"/>
+  <visual>
+    <origin xyz="0 0 0.66" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="package://donar_robot_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+      <box size="0.48 0.3 0.12"/>
+    </geometry>
+    <material name="visibility_orange">
+      <color rgba="1.0 0.35 0.0 1.0"/>
+    </material>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0.45" rpy="0 0 0"/>
+    <geometry>
+      <box size="0.99 0.69 0.3"/>
     </geometry>
   </collision>
 </link>
 
-<!-- RIGHT WHEEL -->
-<link name="right_wheel_1">
+<!-- LIDAR -->
+<link name="lidar_link">
   <inertial>
-    <origin xyz="0.0 -0.025 0.0" rpy="0 0 0"/>
-    <mass value="2.0"/>
-    <inertia ixx="0.016277" iyy="0.031234" izz="0.016277" ixy="0.0" iyz="0.0" ixz="0.0"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <mass value="0.84375"/>
+    <inertia ixx="0.003796875" iyy="0.003796875" izz="0.003796875" ixy="0.0" iyz="0.0" ixz="0.0"/>
   </inertial>
   <visual>
-    <origin xyz="-0.221 0.26 -0.04" rpy="0 0 0"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="package://donar_robot_description/meshes/right_wheel_1.stl" scale="0.001 0.001 0.001"/>
+      <cylinder radius="0.0675" length="0.09"/>
     </geometry>
     <material name="black"/>
   </visual>
   <collision>
-    <origin xyz="-0.221 0.26 -0.04" rpy="0 0 0"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="package://donar_robot_description/meshes/right_wheel_1.stl" scale="0.001 0.001 0.001"/>
+      <cylinder radius="0.0675" length="0.09"/>
     </geometry>
   </collision>
 </link>
 
+<joint name="lidar_joint" type="fixed">
+  <origin xyz="0.36 0 0.645" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="lidar_link"/>
+</joint>
+
+<!-- RIGHT WHEEL -->
+<link name="right_wheel_1">
+  <inertial>
+    <origin xyz="0.0 -0.0375 0.0" rpy="0 0 0"/>
+    <mass value="6.75"/>
+    <inertia ixx="0.12360346875" iyy="0.2371831875" izz="0.12360346875" ixy="0.0" iyz="0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.3315 0.39 -0.06" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://donar_robot_description/meshes/right_wheel_1.stl" scale="0.0015 0.0015 0.0015"/>
+    </geometry>
+    <material name="black"/>
+  </visual>
+  <collision>
+    <origin xyz="0 -0.0375 0" rpy="1.57079632679 0 0"/>
+    <geometry>
+      <cylinder radius="0.21" length="0.075"/>
+    </geometry>
+  </collision>
+</link>
+
+<gazebo reference="right_wheel_1">
+  <mu1>1.0</mu1>
+  <mu2>1.0</mu2>
+  <kp>1000000.0</kp>
+  <kd>100.0</kd>
+</gazebo>
+
 <joint name="right_wheel_joint" type="continuous">
-  <origin xyz="0.221 -0.26 0.04" rpy="0 0 0"/>
+  <origin xyz="0.3315 -0.39 0.06" rpy="0 0 0"/>
   <parent link="base_link"/>
   <child link="right_wheel_1"/>
   <axis xyz="0.0 1.0 0.0"/>
@@ -58,27 +111,34 @@
 <!-- LEFT WHEEL -->
 <link name="left_wheel_1">
   <inertial>
-    <origin xyz="0.0 0.025 0.0" rpy="0 0 0"/>
-    <mass value="2.0"/>
-    <inertia ixx="0.016277" iyy="0.031234" izz="0.016277" ixy="0.0" iyz="0.0" ixz="0.0"/>
+    <origin xyz="0.0 0.0375 0.0" rpy="0 0 0"/>
+    <mass value="6.75"/>
+    <inertia ixx="0.12360346875" iyy="0.2371831875" izz="0.12360346875" ixy="0.0" iyz="0.0" ixz="0.0"/>
   </inertial>
   <visual>
-    <origin xyz="-0.221 -0.26 -0.04" rpy="0 0 0"/>
+    <origin xyz="-0.3315 -0.39 -0.06" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="package://donar_robot_description/meshes/left_wheel_1.stl" scale="0.001 0.001 0.001"/>
+      <mesh filename="package://donar_robot_description/meshes/left_wheel_1.stl" scale="0.0015 0.0015 0.0015"/>
     </geometry>
     <material name="black"/>
   </visual>
   <collision>
-    <origin xyz="-0.221 -0.26 -0.04" rpy="0 0 0"/>
+    <origin xyz="0 0.0375 0" rpy="1.57079632679 0 0"/>
     <geometry>
-      <mesh filename="package://donar_robot_description/meshes/left_wheel_1.stl" scale="0.001 0.001 0.001"/>
+      <cylinder radius="0.21" length="0.075"/>
     </geometry>
   </collision>
 </link>
 
+<gazebo reference="left_wheel_1">
+  <mu1>1.0</mu1>
+  <mu2>1.0</mu2>
+  <kp>1000000.0</kp>
+  <kd>100.0</kd>
+</gazebo>
+
 <joint name="left_wheel_joint" type="continuous">
-  <origin xyz="0.221 0.26 0.04" rpy="0 0 0"/>
+  <origin xyz="0.3315 0.39 0.06" rpy="0 0 0"/>
   <parent link="base_link"/>
   <child link="left_wheel_1"/>
   <axis xyz="0.0 1.0 0.0"/>
@@ -87,28 +147,28 @@
 <!-- LEFT CASTER WHEEL -->
 <link name="left_caster_wheel_1">
   <inertial>
-    <origin xyz="0 0 0" rpy="0 0 0"/>
-    <mass value="0.1"/>
-    <inertia ixx="0.000064" iyy="0.000064" izz="0.000064" ixy="0" iyz="0" ixz="0"/>
+    <origin xyz="0 0 -0.05836956521739113" rpy="0 0 0"/>
+    <mass value="1.3786565201013452"/>
+    <inertia ixx="0.00280209375" iyy="0.00280209375" izz="0.0023085" ixy="0" iyz="0" ixz="0"/>
   </inertial>
   <visual>
     <origin xyz="0 0 0" rpy="0 0 0"/>
     <geometry>
-      <sphere radius="0.08"/>
+      <sphere radius="0.12"/>
     </geometry>
     <material name="black"/>
   </visual>
   <collision>
-    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <origin xyz="0 0 -0.075" rpy="0 0 0"/>
     <geometry>
-      <sphere radius="0.08"/>
+      <sphere radius="0.06"/>
     </geometry>
   </collision>
 </link>
 
 <!-- LEFT CASTER JOINT -->
 <joint name="left_caster_joint" type="fixed">
-  <origin xyz="-0.15 0.12 -0.01" rpy="0 0 0"/>  <!-- was -0.304, 0.2 -->
+  <origin xyz="-0.456 0.3 -0.015" rpy="0 0 0"/>
   <parent link="base_link"/>
   <child link="left_caster_wheel_1"/>
 </joint>
@@ -123,21 +183,21 @@
 <!-- RIGHT CASTER WHEEL -->
 <link name="right_caster_wheel_1">
   <inertial>
-    <origin xyz="0 0 0" rpy="0 0 0"/>
-    <mass value="0.1"/>
-    <inertia ixx="0.000064" iyy="0.000064" izz="0.000064" ixy="0" iyz="0" ixz="0"/>
+    <origin xyz="0 0 -0.05836956521739113" rpy="0 0 0"/>
+    <mass value="1.3786565201013452"/>
+    <inertia ixx="0.00280209375" iyy="0.00280209375" izz="0.0023085" ixy="0" iyz="0" ixz="0"/>
   </inertial>
   <visual>
     <origin xyz="0 0 0" rpy="0 0 0"/>
     <geometry>
-      <sphere radius="0.08"/>
+      <sphere radius="0.12"/>
     </geometry>
     <material name="black"/>
   </visual>
   <collision>
-    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <origin xyz="0 0 -0.075" rpy="0 0 0"/>
     <geometry>
-      <sphere radius="0.08"/>
+      <sphere radius="0.06"/>
     </geometry>
   </collision>
 </link>
@@ -146,7 +206,7 @@
 
 <!-- RIGHT CASTER JOINT -->
 <joint name="right_caster_joint" type="fixed">
-  <origin xyz="-0.15 -0.12 -0.01" rpy="0 0 0"/>  <!-- was -0.304, -0.2 -->
+  <origin xyz="-0.456 -0.3 -0.015" rpy="0 0 0"/>
   <parent link="base_link"/>
   <child link="right_caster_wheel_1"/>
 </joint>
@@ -157,6 +217,45 @@
   <kp>1000000.0</kp>
   <kd>100.0</kd>
 </gazebo>
+
+<gazebo reference="lidar_link">
+  <!-- 3D GPU lidar for visible rays in Gazebo and a bridged point cloud topic
+       that can be converted to /scan for SLAM. -->
+  <sensor type="gpu_lidar" name="front_lidar">
+    <pose>0 0 0 0 0 0</pose>
+    <topic>/donar_robot/lidar</topic>
+    <always_on>true</always_on>
+    <update_rate>10</update_rate>
+    <visualize>true</visualize>
+    <lidar>
+      <scan>
+        <horizontal>
+          <samples>1024</samples>
+          <resolution>1</resolution>
+          <min_angle>-3.14159</min_angle>
+          <max_angle>3.14159</max_angle>
+        </horizontal>
+        <vertical>
+          <samples>16</samples>
+          <resolution>1</resolution>
+          <min_angle>-0.261799</min_angle>
+          <max_angle>0.261799</max_angle>
+        </vertical>
+      </scan>
+      <range>
+        <min>0.12</min>
+        <max>10.0</max>
+        <resolution>0.01</resolution>
+      </range>
+      <noise>
+        <type>gaussian</type>
+        <mean>0.0</mean>
+        <stddev>0.01</stddev>
+      </noise>
+    </lidar>
+  </sensor>
+</gazebo>
+
 <gazebo>
   <plugin
     filename="libignition-gazebo6-diff-drive-system.so"
@@ -165,14 +264,22 @@
     <left_joint>left_wheel_joint</left_joint>
     <right_joint>right_wheel_joint</right_joint>
 
-    <wheel_separation>0.52</wheel_separation>
-    <wheel_radius>0.075</wheel_radius>
+    <wheel_separation>0.855</wheel_separation>
+    <wheel_radius>0.21</wheel_radius>
+    <max_linear_acceleration>3.0</max_linear_acceleration>
+    <min_linear_acceleration>-3.0</min_linear_acceleration>
+    <max_angular_acceleration>12.0</max_angular_acceleration>
+    <min_angular_acceleration>-12.0</min_angular_acceleration>
+    <max_linear_velocity>2.0</max_linear_velocity>
+    <min_linear_velocity>-2.0</min_linear_velocity>
+    <max_angular_velocity>6.0</max_angular_velocity>
+    <min_angular_velocity>-6.0</min_angular_velocity>
 
     <topic>/donar_robot/cmd_vel</topic>
     <odom_topic>/donar_robot/odometry</odom_topic>
     <tf_topic>/tf</tf_topic>
     <frame_id>odom</frame_id>
-    <child_frame_id>base_link</child_frame_id>
+    <child_frame_id>base_footprint</child_frame_id>
     <odom_publish_frequency>10</odom_publish_frequency>
 
   </plugin>
